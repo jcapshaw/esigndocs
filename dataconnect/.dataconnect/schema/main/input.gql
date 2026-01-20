@@ -1,0 +1,1697 @@
+"""
+✨ `AuditEntry_KeyOutput` returns the primary key fields of table type `AuditEntry`.
+
+It has the same format as `AuditEntry_Key`, but is only used as mutation return value.
+"""
+scalar AuditEntry_KeyOutput
+"""
+✨ `Certificate_KeyOutput` returns the primary key fields of table type `Certificate`.
+
+It has the same format as `Certificate_Key`, but is only used as mutation return value.
+"""
+scalar Certificate_KeyOutput
+"""
+✨ `Document_KeyOutput` returns the primary key fields of table type `Document`.
+
+It has the same format as `Document_Key`, but is only used as mutation return value.
+"""
+scalar Document_KeyOutput
+"""
+✨ `SignatureRequest_KeyOutput` returns the primary key fields of table type `SignatureRequest`.
+
+It has the same format as `SignatureRequest_Key`, but is only used as mutation return value.
+"""
+scalar SignatureRequest_KeyOutput
+"""
+✨ `User_KeyOutput` returns the primary key fields of table type `User`.
+
+It has the same format as `User_Key`, but is only used as mutation return value.
+"""
+scalar User_KeyOutput
+"""
+✨ Generated data input type for table 'AuditEntry'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input AuditEntry_Data {
+  """
+  ✨ Generated from Field `AuditEntry`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `AuditEntry`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `AuditEntry`.`actorId` of type `UUID`
+  """
+  actorId: UUID
+  """
+  ✨ `_expr` server value variant of `actorId` (✨ Generated from Field `AuditEntry`.`actorId` of type `UUID`)
+  """
+  actorId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `AuditEntry`.`documentId` of type `UUID`
+  """
+  documentId: UUID
+  """
+  ✨ `_expr` server value variant of `documentId` (✨ Generated from Field `AuditEntry`.`documentId` of type `UUID`)
+  """
+  documentId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `AuditEntry`.`signatureRequestId` of type `UUID`
+  """
+  signatureRequestId: UUID
+  """
+  ✨ `_expr` server value variant of `signatureRequestId` (✨ Generated from Field `AuditEntry`.`signatureRequestId` of type `UUID`)
+  """
+  signatureRequestId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `AuditEntry`.`actor` of type `User`
+  """
+  actor: User_Key
+  """
+  ✨ Generated from Field `AuditEntry`.`document` of type `Document`
+  """
+  document: Document_Key
+  """
+  ✨ Generated from Field `AuditEntry`.`signatureRequest` of type `SignatureRequest`
+  """
+  signatureRequest: SignatureRequest_Key
+  """
+  ✨ Generated from Field `AuditEntry`.`action` of type `String!`
+  """
+  action: String
+  """
+  ✨ `_expr` server value variant of `action` (✨ Generated from Field `AuditEntry`.`action` of type `String!`)
+  """
+  action_expr: String_Expr
+  """
+  ✨ Generated from Field `AuditEntry`.`details` of type `String`
+  """
+  details: String
+  """
+  ✨ `_expr` server value variant of `details` (✨ Generated from Field `AuditEntry`.`details` of type `String`)
+  """
+  details_expr: String_Expr
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp` of type `Timestamp!`
+  """
+  timestamp: Timestamp
+  """
+  ✨ `_expr` server value variant of `timestamp` (✨ Generated from Field `AuditEntry`.`timestamp` of type `Timestamp!`)
+  """
+  timestamp_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `timestamp` (✨ Generated from Field `AuditEntry`.`timestamp` of type `Timestamp!`)
+  """
+  timestamp_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `timestamp` (✨ Generated from Field `AuditEntry`.`timestamp` of type `Timestamp!`)
+  """
+  timestamp_update: [Timestamp_Update!]
+}
+"""
+✨ Generated filter input type for table 'AuditEntry'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input AuditEntry_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [AuditEntry_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: AuditEntry_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [AuditEntry_Filter!]
+  """
+  ✨ Generated from Field `AuditEntry`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`actorId` of type `UUID`
+  """
+  actorId: UUID_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`documentId` of type `UUID`
+  """
+  documentId: UUID_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`signatureRequestId` of type `UUID`
+  """
+  signatureRequestId: UUID_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`actor` of type `User`
+  """
+  actor: User_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`document` of type `Document`
+  """
+  document: Document_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`signatureRequest` of type `SignatureRequest`
+  """
+  signatureRequest: SignatureRequest_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`action` of type `String!`
+  """
+  action: String_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`details` of type `String`
+  """
+  details: String_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp` of type `Timestamp!`
+  """
+  timestamp: Timestamp_Filter
+}
+"""
+✨ Generated first-row input type for table 'AuditEntry'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input AuditEntry_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [AuditEntry_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: AuditEntry_Filter
+}
+"""
+✨ Generated having input type for table 'AuditEntry'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input AuditEntry_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [AuditEntry_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: AuditEntry_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [AuditEntry_Having!]
+  """
+  ✨ Generated from Field `AuditEntry`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`action_count` of type `Int!`
+  """
+  action_count: Int_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`actorId_count` of type `Int!`
+  """
+  actorId_count: Int_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`details_count` of type `Int!`
+  """
+  details_count: Int_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`documentId_count` of type `Int!`
+  """
+  documentId_count: Int_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`signatureRequestId_count` of type `Int!`
+  """
+  signatureRequestId_count: Int_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp_count` of type `Int!`
+  """
+  timestamp_count: Int_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp_min` of type `Timestamp`
+  """
+  timestamp_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp_max` of type `Timestamp`
+  """
+  timestamp_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'AuditEntry'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input AuditEntry_Key {
+  """
+  ✨ Generated from Field `AuditEntry`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `AuditEntry`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'AuditEntry'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input AuditEntry_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: AuditEntry_Filter
+}
+"""
+✨ Generated order input type for table 'AuditEntry'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input AuditEntry_Order {
+  """
+  ✨ Generated from Field `AuditEntry`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`actorId` of type `UUID`
+  """
+  actorId: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`documentId` of type `UUID`
+  """
+  documentId: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`signatureRequestId` of type `UUID`
+  """
+  signatureRequestId: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`actor` of type `User`
+  """
+  actor: User_Order
+  """
+  ✨ Generated from Field `AuditEntry`.`document` of type `Document`
+  """
+  document: Document_Order
+  """
+  ✨ Generated from Field `AuditEntry`.`signatureRequest` of type `SignatureRequest`
+  """
+  signatureRequest: SignatureRequest_Order
+  """
+  ✨ Generated from Field `AuditEntry`.`action` of type `String!`
+  """
+  action: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`details` of type `String`
+  """
+  details: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp` of type `Timestamp!`
+  """
+  timestamp: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`action_count` of type `Int!`
+  """
+  action_count: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`actorId_count` of type `Int!`
+  """
+  actorId_count: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`details_count` of type `Int!`
+  """
+  details_count: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`documentId_count` of type `Int!`
+  """
+  documentId_count: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`signatureRequestId_count` of type `Int!`
+  """
+  signatureRequestId_count: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp_count` of type `Int!`
+  """
+  timestamp_count: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp_min` of type `Timestamp`
+  """
+  timestamp_min: OrderDirection
+  """
+  ✨ Generated from Field `AuditEntry`.`timestamp_max` of type `Timestamp`
+  """
+  timestamp_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Certificate'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Certificate_Data {
+  """
+  ✨ Generated from Field `Certificate`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Certificate`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Certificate`.`documentId` of type `UUID`
+  """
+  documentId: UUID
+  """
+  ✨ `_expr` server value variant of `documentId` (✨ Generated from Field `Certificate`.`documentId` of type `UUID`)
+  """
+  documentId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Certificate`.`document` of type `Document`
+  """
+  document: Document_Key
+  """
+  ✨ Generated from Field `Certificate`.`certificateUrl` of type `String!`
+  """
+  certificateUrl: String
+  """
+  ✨ `_expr` server value variant of `certificateUrl` (✨ Generated from Field `Certificate`.`certificateUrl` of type `String!`)
+  """
+  certificateUrl_expr: String_Expr
+  """
+  ✨ Generated from Field `Certificate`.`hash` of type `String`
+  """
+  hash: String
+  """
+  ✨ `_expr` server value variant of `hash` (✨ Generated from Field `Certificate`.`hash` of type `String`)
+  """
+  hash_expr: String_Expr
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt` of type `Timestamp!`
+  """
+  issuedAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `issuedAt` (✨ Generated from Field `Certificate`.`issuedAt` of type `Timestamp!`)
+  """
+  issuedAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `issuedAt` (✨ Generated from Field `Certificate`.`issuedAt` of type `Timestamp!`)
+  """
+  issuedAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `issuedAt` (✨ Generated from Field `Certificate`.`issuedAt` of type `Timestamp!`)
+  """
+  issuedAt_update: [Timestamp_Update!]
+}
+"""
+✨ Generated filter input type for table 'Certificate'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Certificate_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Certificate_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Certificate_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Certificate_Filter!]
+  """
+  ✨ Generated from Field `Certificate`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Certificate`.`documentId` of type `UUID`
+  """
+  documentId: UUID_Filter
+  """
+  ✨ Generated from Field `Certificate`.`document` of type `Document`
+  """
+  document: Document_Filter
+  """
+  ✨ Generated from Field `Certificate`.`certificateUrl` of type `String!`
+  """
+  certificateUrl: String_Filter
+  """
+  ✨ Generated from Field `Certificate`.`hash` of type `String`
+  """
+  hash: String_Filter
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt` of type `Timestamp!`
+  """
+  issuedAt: Timestamp_Filter
+}
+"""
+✨ Generated first-row input type for table 'Certificate'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Certificate_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Certificate_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Certificate_Filter
+}
+"""
+✨ Generated having input type for table 'Certificate'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Certificate_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Certificate_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Certificate_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Certificate_Having!]
+  """
+  ✨ Generated from Field `Certificate`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Certificate`.`certificateUrl_count` of type `Int!`
+  """
+  certificateUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `Certificate`.`documentId_count` of type `Int!`
+  """
+  documentId_count: Int_Filter
+  """
+  ✨ Generated from Field `Certificate`.`hash_count` of type `Int!`
+  """
+  hash_count: Int_Filter
+  """
+  ✨ Generated from Field `Certificate`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt_count` of type `Int!`
+  """
+  issuedAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt_min` of type `Timestamp`
+  """
+  issuedAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt_max` of type `Timestamp`
+  """
+  issuedAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'Certificate'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Certificate_Key {
+  """
+  ✨ Generated from Field `Certificate`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Certificate`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'Certificate'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Certificate_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Certificate_Filter
+}
+"""
+✨ Generated order input type for table 'Certificate'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Certificate_Order {
+  """
+  ✨ Generated from Field `Certificate`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`documentId` of type `UUID`
+  """
+  documentId: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`document` of type `Document`
+  """
+  document: Document_Order
+  """
+  ✨ Generated from Field `Certificate`.`certificateUrl` of type `String!`
+  """
+  certificateUrl: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`hash` of type `String`
+  """
+  hash: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt` of type `Timestamp!`
+  """
+  issuedAt: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`certificateUrl_count` of type `Int!`
+  """
+  certificateUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`documentId_count` of type `Int!`
+  """
+  documentId_count: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`hash_count` of type `Int!`
+  """
+  hash_count: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt_count` of type `Int!`
+  """
+  issuedAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt_min` of type `Timestamp`
+  """
+  issuedAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Certificate`.`issuedAt_max` of type `Timestamp`
+  """
+  issuedAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'Document'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input Document_Data {
+  """
+  ✨ Generated from Field `Document`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Document`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Document`.`uploaderId` of type `UUID`
+  """
+  uploaderId: UUID
+  """
+  ✨ `_expr` server value variant of `uploaderId` (✨ Generated from Field `Document`.`uploaderId` of type `UUID`)
+  """
+  uploaderId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `Document`.`uploader` of type `User`
+  """
+  uploader: User_Key
+  """
+  ✨ Generated from Field `Document`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `Document`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `Document`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `Document`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `Document`.`description` of type `String`
+  """
+  description: String
+  """
+  ✨ `_expr` server value variant of `description` (✨ Generated from Field `Document`.`description` of type `String`)
+  """
+  description_expr: String_Expr
+  """
+  ✨ Generated from Field `Document`.`documentUrl` of type `String!`
+  """
+  documentUrl: String
+  """
+  ✨ `_expr` server value variant of `documentUrl` (✨ Generated from Field `Document`.`documentUrl` of type `String!`)
+  """
+  documentUrl_expr: String_Expr
+  """
+  ✨ Generated from Field `Document`.`status` of type `String!`
+  """
+  status: String
+  """
+  ✨ `_expr` server value variant of `status` (✨ Generated from Field `Document`.`status` of type `String!`)
+  """
+  status_expr: String_Expr
+  """
+  ✨ Generated from Field `Document`.`title` of type `String!`
+  """
+  title: String
+  """
+  ✨ `_expr` server value variant of `title` (✨ Generated from Field `Document`.`title` of type `String!`)
+  """
+  title_expr: String_Expr
+  """
+  ✨ Generated from Field `Document`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `updatedAt` (✨ Generated from Field `Document`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `updatedAt` (✨ Generated from Field `Document`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `updatedAt` (✨ Generated from Field `Document`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_update: [Timestamp_Update!]
+}
+"""
+✨ Generated filter input type for table 'Document'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Document_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [Document_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: Document_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [Document_Filter!]
+  """
+  ✨ Generated from Field `Document`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `Document`.`uploaderId` of type `UUID`
+  """
+  uploaderId: UUID_Filter
+  """
+  ✨ Generated from Field `Document`.`uploader` of type `User`
+  """
+  uploader: User_Filter
+  """
+  ✨ Generated from Field `Document`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Document`.`description` of type `String`
+  """
+  description: String_Filter
+  """
+  ✨ Generated from Field `Document`.`documentUrl` of type `String!`
+  """
+  documentUrl: String_Filter
+  """
+  ✨ Generated from Field `Document`.`status` of type `String!`
+  """
+  status: String_Filter
+  """
+  ✨ Generated from Field `Document`.`title` of type `String!`
+  """
+  title: String_Filter
+  """
+  ✨ Generated from Field `Document`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `Document`.`auditEntries_on_document` of type `[AuditEntry!]!`
+  """
+  auditEntries_on_document: AuditEntry_ListFilter
+  """
+  ✨ Generated from Field `Document`.`certificates_on_document` of type `[Certificate!]!`
+  """
+  certificates_on_document: Certificate_ListFilter
+  """
+  ✨ Generated from Field `Document`.`signatureRequests_on_document` of type `[SignatureRequest!]!`
+  """
+  signatureRequests_on_document: SignatureRequest_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'Document'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input Document_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [Document_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: Document_Filter
+}
+"""
+✨ Generated having input type for table 'Document'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input Document_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [Document_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: Document_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [Document_Having!]
+  """
+  ✨ Generated from Field `Document`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`description_count` of type `Int!`
+  """
+  description_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`documentUrl_count` of type `Int!`
+  """
+  documentUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`status_count` of type `Int!`
+  """
+  status_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`title_count` of type `Int!`
+  """
+  title_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`updatedAt_count` of type `Int!`
+  """
+  updatedAt_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`uploaderId_count` of type `Int!`
+  """
+  uploaderId_count: Int_Filter
+  """
+  ✨ Generated from Field `Document`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Document`.`updatedAt_min` of type `Timestamp`
+  """
+  updatedAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `Document`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `Document`.`updatedAt_max` of type `Timestamp`
+  """
+  updatedAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'Document'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input Document_Key {
+  """
+  ✨ Generated from Field `Document`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `Document`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'Document'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input Document_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: Document_Filter
+}
+"""
+✨ Generated order input type for table 'Document'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input Document_Order {
+  """
+  ✨ Generated from Field `Document`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploaderId` of type `UUID`
+  """
+  uploaderId: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploader` of type `User`
+  """
+  uploader: User_Order
+  """
+  ✨ Generated from Field `Document`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`description` of type `String`
+  """
+  description: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`documentUrl` of type `String!`
+  """
+  documentUrl: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`status` of type `String!`
+  """
+  status: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`title` of type `String!`
+  """
+  title: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`description_count` of type `Int!`
+  """
+  description_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`documentUrl_count` of type `Int!`
+  """
+  documentUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`status_count` of type `Int!`
+  """
+  status_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`title_count` of type `Int!`
+  """
+  title_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`updatedAt_count` of type `Int!`
+  """
+  updatedAt_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`uploaderId_count` of type `Int!`
+  """
+  uploaderId_count: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`updatedAt_min` of type `Timestamp`
+  """
+  updatedAt_min: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `Document`.`updatedAt_max` of type `Timestamp`
+  """
+  updatedAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'SignatureRequest'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input SignatureRequest_Data {
+  """
+  ✨ Generated from Field `SignatureRequest`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `SignatureRequest`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `SignatureRequest`.`documentId` of type `UUID`
+  """
+  documentId: UUID
+  """
+  ✨ `_expr` server value variant of `documentId` (✨ Generated from Field `SignatureRequest`.`documentId` of type `UUID`)
+  """
+  documentId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerId` of type `UUID`
+  """
+  signerId: UUID
+  """
+  ✨ `_expr` server value variant of `signerId` (✨ Generated from Field `SignatureRequest`.`signerId` of type `UUID`)
+  """
+  signerId_expr: UUID_Expr
+  """
+  ✨ Generated from Field `SignatureRequest`.`document` of type `Document`
+  """
+  document: Document_Key
+  """
+  ✨ Generated from Field `SignatureRequest`.`signer` of type `User`
+  """
+  signer: User_Key
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `SignatureRequest`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `SignatureRequest`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `SignatureRequest`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `SignatureRequest`.`signatureImageUrl` of type `String`
+  """
+  signatureImageUrl: String
+  """
+  ✨ `_expr` server value variant of `signatureImageUrl` (✨ Generated from Field `SignatureRequest`.`signatureImageUrl` of type `String`)
+  """
+  signatureImageUrl_expr: String_Expr
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt` of type `Timestamp`
+  """
+  signedAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `signedAt` (✨ Generated from Field `SignatureRequest`.`signedAt` of type `Timestamp`)
+  """
+  signedAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `signedAt` (✨ Generated from Field `SignatureRequest`.`signedAt` of type `Timestamp`)
+  """
+  signedAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `signedAt` (✨ Generated from Field `SignatureRequest`.`signedAt` of type `Timestamp`)
+  """
+  signedAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerEmail` of type `String!`
+  """
+  signerEmail: String
+  """
+  ✨ `_expr` server value variant of `signerEmail` (✨ Generated from Field `SignatureRequest`.`signerEmail` of type `String!`)
+  """
+  signerEmail_expr: String_Expr
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerName` of type `String`
+  """
+  signerName: String
+  """
+  ✨ `_expr` server value variant of `signerName` (✨ Generated from Field `SignatureRequest`.`signerName` of type `String`)
+  """
+  signerName_expr: String_Expr
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerPhoneNumber` of type `String`
+  """
+  signerPhoneNumber: String
+  """
+  ✨ `_expr` server value variant of `signerPhoneNumber` (✨ Generated from Field `SignatureRequest`.`signerPhoneNumber` of type `String`)
+  """
+  signerPhoneNumber_expr: String_Expr
+  """
+  ✨ Generated from Field `SignatureRequest`.`status` of type `String!`
+  """
+  status: String
+  """
+  ✨ `_expr` server value variant of `status` (✨ Generated from Field `SignatureRequest`.`status` of type `String!`)
+  """
+  status_expr: String_Expr
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `updatedAt` (✨ Generated from Field `SignatureRequest`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `updatedAt` (✨ Generated from Field `SignatureRequest`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `updatedAt` (✨ Generated from Field `SignatureRequest`.`updatedAt` of type `Timestamp!`)
+  """
+  updatedAt_update: [Timestamp_Update!]
+}
+"""
+✨ Generated filter input type for table 'SignatureRequest'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input SignatureRequest_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [SignatureRequest_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: SignatureRequest_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [SignatureRequest_Filter!]
+  """
+  ✨ Generated from Field `SignatureRequest`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`documentId` of type `UUID`
+  """
+  documentId: UUID_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerId` of type `UUID`
+  """
+  signerId: UUID_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`document` of type `Document`
+  """
+  document: Document_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signer` of type `User`
+  """
+  signer: User_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signatureImageUrl` of type `String`
+  """
+  signatureImageUrl: String_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt` of type `Timestamp`
+  """
+  signedAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerEmail` of type `String!`
+  """
+  signerEmail: String_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerName` of type `String`
+  """
+  signerName: String_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerPhoneNumber` of type `String`
+  """
+  signerPhoneNumber: String_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`status` of type `String!`
+  """
+  status: String_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`auditEntries_on_signatureRequest` of type `[AuditEntry!]!`
+  """
+  auditEntries_on_signatureRequest: AuditEntry_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'SignatureRequest'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input SignatureRequest_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [SignatureRequest_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: SignatureRequest_Filter
+}
+"""
+✨ Generated having input type for table 'SignatureRequest'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input SignatureRequest_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [SignatureRequest_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: SignatureRequest_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [SignatureRequest_Having!]
+  """
+  ✨ Generated from Field `SignatureRequest`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`documentId_count` of type `Int!`
+  """
+  documentId_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signatureImageUrl_count` of type `Int!`
+  """
+  signatureImageUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt_count` of type `Int!`
+  """
+  signedAt_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerEmail_count` of type `Int!`
+  """
+  signerEmail_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerId_count` of type `Int!`
+  """
+  signerId_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerName_count` of type `Int!`
+  """
+  signerName_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerPhoneNumber_count` of type `Int!`
+  """
+  signerPhoneNumber_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`status_count` of type `Int!`
+  """
+  status_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt_count` of type `Int!`
+  """
+  updatedAt_count: Int_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt_min` of type `Timestamp`
+  """
+  signedAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt_min` of type `Timestamp`
+  """
+  updatedAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt_max` of type `Timestamp`
+  """
+  signedAt_max: Timestamp_Filter
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt_max` of type `Timestamp`
+  """
+  updatedAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'SignatureRequest'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input SignatureRequest_Key {
+  """
+  ✨ Generated from Field `SignatureRequest`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `SignatureRequest`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'SignatureRequest'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input SignatureRequest_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: SignatureRequest_Filter
+}
+"""
+✨ Generated order input type for table 'SignatureRequest'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input SignatureRequest_Order {
+  """
+  ✨ Generated from Field `SignatureRequest`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`documentId` of type `UUID`
+  """
+  documentId: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerId` of type `UUID`
+  """
+  signerId: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`document` of type `Document`
+  """
+  document: Document_Order
+  """
+  ✨ Generated from Field `SignatureRequest`.`signer` of type `User`
+  """
+  signer: User_Order
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signatureImageUrl` of type `String`
+  """
+  signatureImageUrl: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt` of type `Timestamp`
+  """
+  signedAt: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerEmail` of type `String!`
+  """
+  signerEmail: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerName` of type `String`
+  """
+  signerName: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerPhoneNumber` of type `String`
+  """
+  signerPhoneNumber: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`status` of type `String!`
+  """
+  status: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt` of type `Timestamp!`
+  """
+  updatedAt: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`documentId_count` of type `Int!`
+  """
+  documentId_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signatureImageUrl_count` of type `Int!`
+  """
+  signatureImageUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt_count` of type `Int!`
+  """
+  signedAt_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerEmail_count` of type `Int!`
+  """
+  signerEmail_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerId_count` of type `Int!`
+  """
+  signerId_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerName_count` of type `Int!`
+  """
+  signerName_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signerPhoneNumber_count` of type `Int!`
+  """
+  signerPhoneNumber_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`status_count` of type `Int!`
+  """
+  status_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt_count` of type `Int!`
+  """
+  updatedAt_count: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt_min` of type `Timestamp`
+  """
+  signedAt_min: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt_min` of type `Timestamp`
+  """
+  updatedAt_min: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`signedAt_max` of type `Timestamp`
+  """
+  signedAt_max: OrderDirection
+  """
+  ✨ Generated from Field `SignatureRequest`.`updatedAt_max` of type `Timestamp`
+  """
+  updatedAt_max: OrderDirection
+}
+"""
+✨ Generated data input type for table 'User'. It includes all necessary fields for creating or upserting rows into table.
+"""
+input User_Data {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp
+  """
+  ✨ `_expr` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_expr: Timestamp_Expr
+  """
+  ✨ `_time` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_time: Timestamp_Relative
+  """
+  ✨ `_update` server value variant of `createdAt` (✨ Generated from Field `User`.`createdAt` of type `Timestamp!`)
+  """
+  createdAt_update: [Timestamp_Update!]
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String!`
+  """
+  displayName: String
+  """
+  ✨ `_expr` server value variant of `displayName` (✨ Generated from Field `User`.`displayName` of type `String!`)
+  """
+  displayName_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: String
+  """
+  ✨ `_expr` server value variant of `email` (✨ Generated from Field `User`.`email` of type `String!`)
+  """
+  email_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`phoneNumber` of type `String`
+  """
+  phoneNumber: String
+  """
+  ✨ `_expr` server value variant of `phoneNumber` (✨ Generated from Field `User`.`phoneNumber` of type `String`)
+  """
+  phoneNumber_expr: String_Expr
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: String
+  """
+  ✨ `_expr` server value variant of `photoUrl` (✨ Generated from Field `User`.`photoUrl` of type `String`)
+  """
+  photoUrl_expr: String_Expr
+}
+"""
+✨ Generated filter input type for table 'User'. This input allows filtering objects using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Filter {
+  """
+  Apply multiple filter conditions using `AND` logic.
+  """
+  _and: [User_Filter!]
+  """
+  Negate the result of the provided filter condition.
+  """
+  _not: User_Filter
+  """
+  Apply multiple filter conditions using `OR` logic.
+  """
+  _or: [User_Filter!]
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: Timestamp_Filter
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String!`
+  """
+  displayName: String_Filter
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: String_Filter
+  """
+  ✨ Generated from Field `User`.`phoneNumber` of type `String`
+  """
+  phoneNumber: String_Filter
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: String_Filter
+  """
+  ✨ Generated from Field `User`.`auditEntries_on_actor` of type `[AuditEntry!]!`
+  """
+  auditEntries_on_actor: AuditEntry_ListFilter
+  """
+  ✨ Generated from Field `User`.`documents_on_uploader` of type `[Document!]!`
+  """
+  documents_on_uploader: Document_ListFilter
+  """
+  ✨ Generated from Field `User`.`signatureRequests_on_signer` of type `[SignatureRequest!]!`
+  """
+  signatureRequests_on_signer: SignatureRequest_ListFilter
+}
+"""
+✨ Generated first-row input type for table 'User'. This input selects the first row matching the filter criteria, ordered according to the specified conditions.
+"""
+input User_FirstRow {
+  """
+  Order the result by the specified fields.
+  """
+  orderBy: [User_Order!]
+  """
+  Filters rows based on the specified conditions.
+  """
+  where: User_Filter
+}
+"""
+✨ Generated having input type for table 'User'. This input allows you to filter groups during aggregate queries using various conditions. Use `_or`, `_and`, and `_not` to compose complex filters.
+"""
+input User_Having {
+  """
+  Apply multiple Having conditions using `AND` logic.
+  """
+  _and: [User_Having!]
+  """
+  Whether to apply DISTINCT to the aggregate function.
+  """
+  _distinct: Boolean
+  """
+  Negate the result of the provided Having condition.
+  """
+  _not: User_Having
+  """
+  Apply multiple Having conditions using `OR` logic.
+  """
+  _or: [User_Having!]
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`phoneNumber_count` of type `Int!`
+  """
+  phoneNumber_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`photoUrl_count` of type `Int!`
+  """
+  photoUrl_count: Int_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: Timestamp_Filter
+  """
+  ✨ Generated from Field `User`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: Timestamp_Filter
+}
+"""
+✨ Generated key input type for table 'User'. It represents the primary key fields used to uniquely identify a row in the table.
+"""
+input User_Key {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: UUID
+  """
+  ✨ `_expr` server value variant of `id` (✨ Generated from Field `User`.`id` of type `UUID!`)
+  """
+  id_expr: UUID_Expr
+}
+"""
+✨ Generated list filter input type for table 'User'. This input applies filtering logic based on the count or existence of related objects that matches certain criteria.
+"""
+input User_ListFilter {
+  """
+  The desired number of objects that match the condition (defaults to at least one).
+  """
+  count: Int_Filter = {gt:0}
+  """
+  Condition of the related objects to filter for.
+  """
+  exist: User_Filter
+}
+"""
+✨ Generated order input type for table 'User'. This input defines the sorting order of rows in query results based on one or more fields.
+"""
+input User_Order {
+  """
+  ✨ Generated from Field `User`.`id` of type `UUID!`
+  """
+  id: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt` of type `Timestamp!`
+  """
+  createdAt: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName` of type `String!`
+  """
+  displayName: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email` of type `String!`
+  """
+  email: OrderDirection
+  """
+  ✨ Generated from Field `User`.`phoneNumber` of type `String`
+  """
+  phoneNumber: OrderDirection
+  """
+  ✨ Generated from Field `User`.`photoUrl` of type `String`
+  """
+  photoUrl: OrderDirection
+  """
+  ✨ Generated from Field `User`.`_count` of type `Int!`
+  """
+  _count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_count` of type `Int!`
+  """
+  createdAt_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`displayName_count` of type `Int!`
+  """
+  displayName_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`email_count` of type `Int!`
+  """
+  email_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`id_count` of type `Int!`
+  """
+  id_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`phoneNumber_count` of type `Int!`
+  """
+  phoneNumber_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`photoUrl_count` of type `Int!`
+  """
+  photoUrl_count: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_min` of type `Timestamp`
+  """
+  createdAt_min: OrderDirection
+  """
+  ✨ Generated from Field `User`.`createdAt_max` of type `Timestamp`
+  """
+  createdAt_max: OrderDirection
+}

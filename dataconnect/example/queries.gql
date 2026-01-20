@@ -1,0 +1,37 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: {
+    displayName: "New User",
+    email: "newuser@example.com",
+    createdAt_expr: "request.time",
+    id_expr: "uuidV4()"
+  })
+}
+
+query ListDocuments @auth(level: USER) {
+  documents {
+    id
+    title
+    description
+  }
+}
+
+mutation UpdateSignatureRequestStatus($id: UUID!, $status: String!) @auth(level: USER) {
+  signatureRequest_update(
+    key: { id: $id }
+    data: { status: $status, updatedAt_expr: "request.time" }
+  )
+}
+
+query GetDocumentDetails($id: UUID!) @auth(level: USER) {
+  document(id: $id) {
+    id
+    title
+    description
+    documentUrl
+    uploader {
+      id
+      displayName
+      email
+    }
+  }
+}

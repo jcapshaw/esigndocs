@@ -1,0 +1,58 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "This mutation is for seeding data and is safe to expose to the public") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-02T12:00:00Z",
+      displayName: "demouser1",
+      email: "demouser1@example.com"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-02T12:00:00Z",
+      displayName: "demouser2",
+      email: "demouser2@example.com"
+    }
+  ])
+  document_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440000",
+      uploaderId: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-02T12:00:00Z",
+      description: "Example document 1",
+      documentUrl: "http://example.com/doc1.pdf",
+      status: "active",
+      title: "Document 1",
+      updatedAt: "2024-04-02T12:00:00Z"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440001",
+      uploaderId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-02T12:00:00Z",
+      description: "Example document 2",
+      documentUrl: "http://example.com/doc2.pdf",
+      status: "active",
+      title: "Document 2",
+      updatedAt: "2024-04-02T12:00:00Z"
+    }
+  ])
+  signatureRequest_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440000",
+      documentId: "650e8400-e29b-41d4-a716-446655440000",
+      signerId: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-04-02T12:00:00Z",
+      signerEmail: "signer1@example.com",
+      status: "pending",
+      updatedAt: "2024-04-02T12:00:00Z"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440001",
+      documentId: "650e8400-e29b-41d4-a716-446655440001",
+      signerId: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-04-02T12:00:00Z",
+      signerEmail: "signer2@example.com",
+      status: "pending",
+      updatedAt: "2024-04-02T12:00:00Z"
+    }
+  ])
+}

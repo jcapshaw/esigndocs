@@ -1,0 +1,5 @@
+{
+  "name": "DocuSignify AI",
+  "description": "A high-end PDF signature placement tool with AI-powered signature line detection using Gemini.",
+  "requestFramePermissions": []
+}

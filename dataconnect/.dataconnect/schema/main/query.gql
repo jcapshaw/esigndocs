@@ -1,0 +1,267 @@
+extend type Query {
+  """
+  ✨ Look up a single `AuditEntry` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  auditEntry(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: AuditEntry_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: AuditEntry_FirstRow
+  ): AuditEntry @fdc_generated(from: "AuditEntry", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Certificate` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  certificate(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Certificate_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Certificate_FirstRow
+  ): Certificate @fdc_generated(from: "Certificate", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `Document` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  document(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: Document_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: Document_FirstRow
+  ): Document @fdc_generated(from: "Document", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `SignatureRequest` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  signatureRequest(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: SignatureRequest_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: SignatureRequest_FirstRow
+  ): SignatureRequest @fdc_generated(from: "SignatureRequest", purpose: QUERY_SINGLE)
+  """
+  ✨ Look up a single `User` based on `id`, `key` or `first` and return selected fields (or `null` if not found).
+  """
+  user(
+    """
+    The unique ID of the object.
+    """
+    id: UUID
+
+    """
+    The key used to identify the object.
+    """
+    key: User_Key
+
+    """
+    Fetch the first row based on the filters and ordering.
+    """
+    first: User_FirstRow
+  ): User @fdc_generated(from: "User", purpose: QUERY_SINGLE)
+  """
+  ✨ List `AuditEntry` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  auditEntries(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: AuditEntry_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [AuditEntry_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: AuditEntry_Having
+  ): [AuditEntry!]! @fdc_generated(from: "AuditEntry", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Certificate` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  certificates(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Certificate_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Certificate_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Certificate_Having
+  ): [Certificate!]! @fdc_generated(from: "Certificate", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `Document` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  documents(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Document_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Document_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Document_Having
+  ): [Document!]! @fdc_generated(from: "Document", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `SignatureRequest` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  signatureRequests(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: SignatureRequest_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [SignatureRequest_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: SignatureRequest_Having
+  ): [SignatureRequest!]! @fdc_generated(from: "SignatureRequest", purpose: QUERY_MULTIPLE)
+  """
+  ✨ List `User` objects in the table and return selected fields, optionally filtered by `where` conditions
+  """
+  users(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: User_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [User_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: User_Having
+  ): [User!]! @fdc_generated(from: "User", purpose: QUERY_MULTIPLE)
+}

@@ -1,0 +1,46 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  photoUrl: String
+}
+
+type Document @table {
+  title: String!
+  documentUrl: String!
+  status: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+  uploader: User
+}
+
+type SignatureRequest @table {
+  signerEmail: String!
+  status: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  document: Document
+  signer: User
+  signerName: String
+  signerPhoneNumber: String
+  signedAt: Timestamp
+  signatureImageUrl: String
+}
+
+type AuditEntry @table {
+  action: String!
+  timestamp: Timestamp!
+  document: Document
+  actor: User
+  details: String # JSON field for additional context
+  signatureRequest: SignatureRequest
+}
+
+type Certificate @table {
+  certificateUrl: String!
+  issuedAt: Timestamp!
+  document: Document
+  hash: String
+}

@@ -1,0 +1,705 @@
+extend type AuditEntry {
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "AuditEntry", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `AuditEntry` table.
+  """
+  _count: Int! @fdc_generated(from: "AuditEntry.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `AuditEntry` table where the `action` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  action_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "AuditEntry.action", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `AuditEntry` table where the `actorId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  actorId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "AuditEntry.actorId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `AuditEntry` table where the `details` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  details_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "AuditEntry.details", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `AuditEntry` table where the `documentId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  documentId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "AuditEntry.documentId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `AuditEntry` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "AuditEntry.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `AuditEntry` table where the `signatureRequestId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  signatureRequestId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "AuditEntry.signatureRequestId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `AuditEntry` table where the `timestamp` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  timestamp_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "AuditEntry.timestamp", purpose: QUERY_COUNT)
+  """
+  ✨ Minimum of the `timestamp` field in the `AuditEntry` table.
+  """
+  timestamp_min: Timestamp @fdc_generated(from: "AuditEntry.timestamp", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `timestamp` field in the `AuditEntry` table.
+  """
+  timestamp_max: Timestamp @fdc_generated(from: "AuditEntry.timestamp", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "AuditEntry.id", purpose: GLOBAL_ID)
+}
+extend type Certificate {
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "Certificate", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `Certificate` table.
+  """
+  _count: Int! @fdc_generated(from: "Certificate.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Certificate` table where the `certificateUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  certificateUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Certificate.certificateUrl", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Certificate` table where the `documentId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  documentId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Certificate.documentId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Certificate` table where the `hash` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  hash_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Certificate.hash", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Certificate` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Certificate.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Certificate` table where the `issuedAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  issuedAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Certificate.issuedAt", purpose: QUERY_COUNT)
+  """
+  ✨ Minimum of the `issuedAt` field in the `Certificate` table.
+  """
+  issuedAt_min: Timestamp @fdc_generated(from: "Certificate.issuedAt", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `issuedAt` field in the `Certificate` table.
+  """
+  issuedAt_max: Timestamp @fdc_generated(from: "Certificate.issuedAt", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "Certificate.id", purpose: GLOBAL_ID)
+}
+extend type Document {
+  """
+  ✨ List `AuditEntry` objects in a one-to-many relationship (where `AuditEntry`.`document` is this object).
+  """
+  auditEntries_on_document(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: AuditEntry_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [AuditEntry_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: AuditEntry_Having
+  ): [AuditEntry!]! @fdc_generated(from: "AuditEntry.document", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `Certificate` objects in a one-to-many relationship (where `Certificate`.`document` is this object).
+  """
+  certificates_on_document(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Certificate_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Certificate_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Certificate_Having
+  ): [Certificate!]! @fdc_generated(from: "Certificate.document", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `SignatureRequest` objects in a one-to-many relationship (where `SignatureRequest`.`document` is this object).
+  """
+  signatureRequests_on_document(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: SignatureRequest_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [SignatureRequest_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: SignatureRequest_Having
+  ): [SignatureRequest!]! @fdc_generated(from: "SignatureRequest.document", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "Document", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `Document` table.
+  """
+  _count: Int! @fdc_generated(from: "Document.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Document` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Document.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Document` table where the `description` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  description_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Document.description", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Document` table where the `documentUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  documentUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Document.documentUrl", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Document` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Document.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Document` table where the `status` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  status_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Document.status", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Document` table where the `title` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  title_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Document.title", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Document` table where the `updatedAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  updatedAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Document.updatedAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `Document` table where the `uploaderId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  uploaderId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "Document.uploaderId", purpose: QUERY_COUNT)
+  """
+  ✨ Minimum of the `createdAt` field in the `Document` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "Document.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `updatedAt` field in the `Document` table.
+  """
+  updatedAt_min: Timestamp @fdc_generated(from: "Document.updatedAt", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `Document` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "Document.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `updatedAt` field in the `Document` table.
+  """
+  updatedAt_max: Timestamp @fdc_generated(from: "Document.updatedAt", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "Document.id", purpose: GLOBAL_ID)
+}
+extend type SignatureRequest {
+  """
+  ✨ List `AuditEntry` objects in a one-to-many relationship (where `AuditEntry`.`signatureRequest` is this object).
+  """
+  auditEntries_on_signatureRequest(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: AuditEntry_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [AuditEntry_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: AuditEntry_Having
+  ): [AuditEntry!]! @fdc_generated(from: "AuditEntry.signatureRequest", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "SignatureRequest", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table.
+  """
+  _count: Int! @fdc_generated(from: "SignatureRequest.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `documentId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  documentId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.documentId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `signatureImageUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  signatureImageUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.signatureImageUrl", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `signedAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  signedAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.signedAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `signerEmail` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  signerEmail_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.signerEmail", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `signerId` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  signerId_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.signerId", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `signerName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  signerName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.signerName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `signerPhoneNumber` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  signerPhoneNumber_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.signerPhoneNumber", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `status` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  status_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.status", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `SignatureRequest` table where the `updatedAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  updatedAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "SignatureRequest.updatedAt", purpose: QUERY_COUNT)
+  """
+  ✨ Minimum of the `createdAt` field in the `SignatureRequest` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "SignatureRequest.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `signedAt` field in the `SignatureRequest` table.
+  """
+  signedAt_min: Timestamp @fdc_generated(from: "SignatureRequest.signedAt", purpose: QUERY_MIN)
+  """
+  ✨ Minimum of the `updatedAt` field in the `SignatureRequest` table.
+  """
+  updatedAt_min: Timestamp @fdc_generated(from: "SignatureRequest.updatedAt", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `SignatureRequest` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "SignatureRequest.createdAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `signedAt` field in the `SignatureRequest` table.
+  """
+  signedAt_max: Timestamp @fdc_generated(from: "SignatureRequest.signedAt", purpose: QUERY_MAX)
+  """
+  ✨ Maximum of the `updatedAt` field in the `SignatureRequest` table.
+  """
+  updatedAt_max: Timestamp @fdc_generated(from: "SignatureRequest.updatedAt", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "SignatureRequest.id", purpose: GLOBAL_ID)
+}
+extend type User {
+  """
+  ✨ List `AuditEntry` objects in a one-to-many relationship (where `AuditEntry`.`actor` is this object).
+  """
+  auditEntries_on_actor(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: AuditEntry_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [AuditEntry_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: AuditEntry_Having
+  ): [AuditEntry!]! @fdc_generated(from: "AuditEntry.actor", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `Document` objects in a one-to-many relationship (where `Document`.`uploader` is this object).
+  """
+  documents_on_uploader(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: Document_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [Document_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: Document_Having
+  ): [Document!]! @fdc_generated(from: "Document.uploader", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  ✨ List `SignatureRequest` objects in a one-to-many relationship (where `SignatureRequest`.`signer` is this object).
+  """
+  signatureRequests_on_signer(
+    """
+    Filter condition to narrow down the query results.
+    """
+    where: SignatureRequest_Filter
+
+    """
+    Order the query results by specific fields.
+    """
+    orderBy: [SignatureRequest_Order!]
+
+    """
+    Number of rows to skip before starting to return the results.
+    """
+    offset: Int
+
+    """
+    Maximum number of rows to return (defaults to 100 rows).
+    """
+    limit: Int = 100
+
+    """
+    Set to true to return distinct results.
+    """
+    distinct: Boolean = false
+
+    """
+    Filter condition to apply to the groups of aggregate queries.
+    """
+    having: SignatureRequest_Having
+  ): [SignatureRequest!]! @fdc_generated(from: "SignatureRequest.signer", purpose: QUERY_MULTIPLE_ONE_TO_MANY)
+  """
+  Implicit metadata field that cannot be written. It provides extra information about query results.
+  """
+  _metadata: _Metadata @fdc_generated(from: "User", purpose: METADATA_FIELD)
+  """
+  ✨ Count the number of rows in the `User` table.
+  """
+  _count: Int! @fdc_generated(from: "User.", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `createdAt` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  createdAt_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.createdAt", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `displayName` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  displayName_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.displayName", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `email` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  email_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.email", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `id` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  id_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.id", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `phoneNumber` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  phoneNumber_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.phoneNumber", purpose: QUERY_COUNT)
+  """
+  ✨ Count the number of rows in the `User` table where the `photoUrl` field is non-null. Pass the `distinct` argument to instead count the number of distinct values.
+  """
+  photoUrl_count(
+    """
+    Set to true to count the number of distinct values.
+    """
+    distinct: Boolean = false
+  ): Int! @fdc_generated(from: "User.photoUrl", purpose: QUERY_COUNT)
+  """
+  ✨ Minimum of the `createdAt` field in the `User` table.
+  """
+  createdAt_min: Timestamp @fdc_generated(from: "User.createdAt", purpose: QUERY_MIN)
+  """
+  ✨ Maximum of the `createdAt` field in the `User` table.
+  """
+  createdAt_max: Timestamp @fdc_generated(from: "User.createdAt", purpose: QUERY_MAX)
+  """
+  A generated field that is used for caching results in SDKs.
+  """
+  _id: ID! @fdc_generated(from: "User.id", purpose: GLOBAL_ID)
+}
