@@ -40,7 +40,17 @@ export interface Customer {
   id: string;
   name: string;
   email: string;
+  phone?: string;
+  address?: string;
+  dob?: string; // Date of birth
+  driverLicense?: {
+    number: string;
+    state: string;
+    expiration: string;
+  };
   createdAt: string;
+  // For additional signers under a customer
+  additionalSigners?: Signer[];
 }
 
 export interface Template {

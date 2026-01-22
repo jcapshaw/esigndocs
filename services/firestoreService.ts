@@ -43,6 +43,16 @@ export const saveCustomer = async (customer: Customer) => {
   }
 };
 
+export const updateCustomer = async (id: string, customer: Partial<Customer>) => {
+  try {
+    const docRef = doc(db, 'customers', id);
+    await updateDoc(docRef, customer);
+  } catch (error) {
+    console.error('Error updating customer:', error);
+    throw error;
+  }
+};
+
 export const getCustomers = async () => {
   try {
     const q = query(collection(db, 'customers'), orderBy('createdAt', 'desc'));
