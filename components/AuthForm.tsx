@@ -24,58 +24,77 @@ const AuthForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="max-w-md w-full space-y-8">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            {isSignUp ? 'Create your account' : 'Sign in to your account'}
-          </h2>
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
+      <div className="w-full max-w-[440px] animate-scale-in">
+        <div className="text-center mb-10">
+          <div className="bg-indigo-600 w-16 h-16 rounded-2xl shadow-xl shadow-indigo-200 mx-auto flex items-center justify-center mb-6">
+            <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </div>
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">DocuSignify <span className="text-indigo-600">AI</span></h1>
+          <p className="text-slate-500 mt-2 font-medium">{isSignUp ? 'Create your professional account' : 'Welcome back, sign in to continue'}</p>
         </div>
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="rounded-md shadow-sm -space-y-px">
-            <div>
-              <label htmlFor="email" className="sr-only">Email address</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+
+        <div className="card-premium animate-slide-up">
+          <form className="space-y-5" onSubmit={handleSubmit}>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Email Address</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium text-slate-800 placeholder-slate-400"
+                  placeholder="name@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Password</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  className="w-full px-5 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium text-slate-800 placeholder-slate-400"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
             </div>
-            <div>
-              <label htmlFor="password" className="sr-only">Password</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-          </div>
-          {error && <p className="text-red-500 text-sm">{error}</p>}
-          <div>
-            <Button type="submit" variant="primary" className="w-full">
-              {isSignUp ? 'Sign Up' : 'Sign In'}
+
+            {error && (
+              <div className="bg-red-50 text-red-600 p-4 rounded-xl text-xs font-bold border border-red-100 animate-fade-in">
+                {error}
+              </div>
+            )}
+
+            <Button type="submit" variant="primary" className="w-full py-4 text-sm font-bold shadow-indigo-200">
+              {isSignUp ? 'Create Account' : 'Sign In Now'}
             </Button>
-          </div>
-          <div className="text-center">
-            <button
-              type="button"
-              className="text-indigo-600 hover:text-indigo-500"
-              onClick={() => setIsSignUp(!isSignUp)}
-            >
-              {isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
-            </button>
-          </div>
-        </form>
+
+            <div className="pt-2">
+              <button
+                type="button"
+                className="w-full text-center text-sm font-semibold text-slate-500 hover:text-indigo-600 transition-colors"
+                onClick={() => setIsSignUp(!isSignUp)}
+              >
+                {isSignUp ? (
+                  <>Already have an account? <span className="text-indigo-600">Sign In</span></>
+                ) : (
+                  <>Don't have an account? <span className="text-indigo-600">Sign Up</span></>
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
+        <p className="text-center mt-12 text-slate-400 text-xs font-medium tracking-wide">
+          &copy; 2026 DocuSignify AI. All Rights Reserved.
+        </p>
       </div>
     </div>
   );
