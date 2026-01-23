@@ -69,11 +69,21 @@ export const EditorView: React.FC<EditorViewProps> = ({
 
     const addField = (type: FieldType, x: number = 20, y: number = 20) => {
         if (!activeEnvelope || activeEnvelope.documents.length === 0) return;
+
+        const dimensions = {
+            signature: { w: 160, h: 64 },
+            initial: { w: 80, h: 48 },
+            date: { w: 120, h: 48 },
+            name: { w: 160, h: 48 }
+        };
+
+        const dims = dimensions[type as keyof typeof dimensions] || { w: 100, h: 40 };
+
         const newField: SignatureField = {
             id: `field_${Math.random().toString(36).substr(2, 5)}`,
             type, x, y, page: currentPage,
-            width: type === 'signature' ? 150 : 100,
-            height: 40,
+            width: dims.w,
+            height: dims.h,
             signerId: activeSignerId
         };
 
@@ -266,15 +276,27 @@ export const EditorView: React.FC<EditorViewProps> = ({
                             <div className="grid grid-cols-2 gap-3 mb-4">
                                 <button onClick={() => addField('signature')} className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-2 hover:border-indigo-400 hover:bg-slate-50 transition-all group scale-100 active:scale-95">
                                     <div className="w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-indigo-50 flex items-center justify-center text-slate-400 group-hover:text-indigo-600 transition-colors">
-                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
                                     </div>
                                     <span className="text-[10px] font-bold text-slate-500 group-hover:text-slate-700">Signature</span>
                                 </button>
                                 <button onClick={() => addField('initial')} className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-2 hover:border-indigo-400 hover:bg-slate-50 transition-all group scale-100 active:scale-95">
                                     <div className="w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-indigo-50 flex items-center justify-center text-slate-400 group-hover:text-indigo-600 transition-colors">
-                                        <span className="text-[10px] font-black">INI</span>
+                                        <span className="text-[10px] font-black tracking-tighter">INI</span>
                                     </div>
                                     <span className="text-[10px] font-bold text-slate-500 group-hover:text-slate-700">Initials</span>
+                                </button>
+                                <button onClick={() => addField('date')} className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-2 hover:border-indigo-400 hover:bg-slate-50 transition-all group scale-100 active:scale-95">
+                                    <div className="w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-indigo-50 flex items-center justify-center text-slate-400 group-hover:text-indigo-600 transition-colors">
+                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                    </div>
+                                    <span className="text-[10px] font-bold text-slate-500 group-hover:text-slate-700">Date</span>
+                                </button>
+                                <button onClick={() => addField('name')} className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center gap-2 hover:border-indigo-400 hover:bg-slate-50 transition-all group scale-100 active:scale-95">
+                                    <div className="w-8 h-8 rounded-lg bg-slate-50 group-hover:bg-indigo-50 flex items-center justify-center text-slate-400 group-hover:text-indigo-600 transition-colors">
+                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                                    </div>
+                                    <span className="text-[10px] font-bold text-slate-500 group-hover:text-slate-700">Full Name</span>
                                 </button>
                             </div>
                             <Button variant="primary" className="w-full py-4 bg-gradient-to-br from-indigo-600 to-violet-700 shadow-xl shadow-indigo-100 border-none" onClick={handleAutoDetect} isLoading={isAnalyzing}>
@@ -320,17 +342,62 @@ export const EditorView: React.FC<EditorViewProps> = ({
                             <canvas ref={canvasRef} className="rounded-sm" />
                             {activeEnvelope.documents[activeDocIndex].fields.filter(f => f.page === currentPage).map(field => {
                                 const fieldSigner = activeEnvelope.signers.find(s => s.id === field.signerId);
+                                const isDragging = draggedField === field.id;
+
                                 return (
                                     <div
                                         key={field.id}
-                                        className={`absolute signature-field flex flex-col justify-center border-2 rounded-md p-1 group select-none ${draggedField === field.id ? 'z-50 shadow-lg scale-105' : 'z-20'}`}
-                                        style={{ left: `${field.x}%`, top: `${field.y}%`, width: field.width, height: field.height, transform: 'translate(-50%, -50%)', borderColor: fieldSigner?.color || '#94a3b8', backgroundColor: `${fieldSigner?.color}15` }}
+                                        className={`absolute flex flex-col justify-between border-2 rounded-xl p-2 group select-none cursor-move transition-all duration-200 ${isDragging ? 'z-50 shadow-2xl scale-105 ring-4 ring-indigo-500/20' : 'z-20 shadow-sm'}`}
+                                        style={{
+                                            left: `${field.x}%`,
+                                            top: `${field.y}%`,
+                                            width: field.width,
+                                            height: field.height,
+                                            transform: 'translate(-50%, -50%)',
+                                            borderColor: fieldSigner?.color || '#94a3b8',
+                                            backgroundColor: isDragging ? `${fieldSigner?.color}30` : `${fieldSigner?.color}15`,
+                                            backdropFilter: 'blur(4px)'
+                                        }}
                                         onMouseDown={(e) => { e.stopPropagation(); setDraggedField(field.id); }}
                                     >
-                                        <span className="text-[9px] uppercase font-bold" style={{ color: fieldSigner?.color }}>{field.type}</span>
-                                        <div className="flex-1 border-b border-dashed mb-1" style={{ borderColor: `${fieldSigner?.color}50` }}></div>
-                                        <span className="text-[8px] font-medium truncate" style={{ color: fieldSigner?.color }}>{fieldSigner?.name}</span>
-                                        <button className="opacity-0 group-hover:opacity-100 text-white rounded-full w-4 h-4 flex items-center justify-center absolute -top-2 -right-2 shadow-sm" style={{ backgroundColor: fieldSigner?.color }} onClick={(e) => { e.stopPropagation(); removeField(field.id); }}>×</button>
+                                        <div className="flex items-center justify-between pointer-events-none">
+                                            <div className="flex items-center gap-1.5 overflow-hidden">
+                                                <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: fieldSigner?.color }}></div>
+                                                <span className="text-[8px] font-black uppercase tracking-widest truncate" style={{ color: fieldSigner?.color }}>
+                                                    {field.type === 'signature' ? 'Sign Here' : field.type.toUpperCase()}
+                                                </span>
+                                            </div>
+                                            {isDragging && <div className="w-1.5 h-1.5 border-r-2 border-b-2" style={{ borderColor: fieldSigner?.color }}></div>}
+                                        </div>
+
+                                        <div className="flex-1 flex items-center justify-center opacity-40 pointer-events-none">
+                                            {field.type === 'signature' && (
+                                                <svg className="w-6 h-6" style={{ color: fieldSigner?.color }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                                            )}
+                                            {field.type === 'date' && (
+                                                <svg className="w-5 h-5" style={{ color: fieldSigner?.color }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2v12a2 2 0 002 2z" /></svg>
+                                            )}
+                                            {field.type === 'initial' && (
+                                                <span className="text-xs font-black italic" style={{ color: fieldSigner?.color }}>INI</span>
+                                            )}
+                                            {field.type === 'name' && (
+                                                <svg className="w-5 h-5" style={{ color: fieldSigner?.color }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                                            )}
+                                        </div>
+
+                                        <div className="flex items-center justify-between pointer-events-none mt-auto">
+                                            <span className="text-[7px] font-bold truncate max-w-[80%] opacity-80" style={{ color: fieldSigner?.color }}>
+                                                {fieldSigner?.name}
+                                            </span>
+                                        </div>
+
+                                        <button
+                                            className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-3 -right-3 w-6 h-6 rounded-full shadow-lg border-2 border-white flex items-center justify-center text-white scale-0 group-hover:scale-100 duration-200 z-[100]"
+                                            style={{ backgroundColor: fieldSigner?.color }}
+                                            onClick={(e) => { e.stopPropagation(); removeField(field.id); }}
+                                        >
+                                            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" /></svg>
+                                        </button>
                                     </div>
                                 );
                             })}
